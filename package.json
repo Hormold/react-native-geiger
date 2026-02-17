@@ -1,0 +1,60 @@
+{
+  "name": "react-native-geiger",
+  "version": "1.0.0",
+  "description": "Audiolize React Native performance - hear your re-renders",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "react-native",
+    "react",
+    "performance",
+    "profiling",
+    "debugging",
+    "geiger",
+    "audio"
+  ],
+  "author": "Nikita Podelenko <hormold@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicepkg/react-native-geiger.git"
+  },
+  "homepage": "https://github.com/nicepkg/react-native-geiger#readme",
+  "peerDependencies": {
+    "expo-av": ">=14.0.0",
+    "react": ">=18.0.0",
+    "react-native": ">=0.73.0"
+  },
+  "peerDependenciesMeta": {
+    "expo-av": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-native": "^0.72.0",
+    "expo-av": "^14.0.0",
+    "react": "^18.2.0",
+    "react-native": "^0.76.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "assets/"
+  ]
+}
