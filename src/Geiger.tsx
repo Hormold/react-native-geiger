@@ -6,6 +6,7 @@ import React, {
   useRef,
 } from 'react';
 import { initAudio, playClick, calculateClickParams, cleanupAudio } from './audio';
+import { triggerHaptic, getHapticStyle } from './haptics';
 import type { GeigerProps, SlowRenderInfo } from './types';
 
 /**
@@ -35,6 +36,7 @@ const Geiger: React.FC<GeigerProps> = ({
   volume = 0.5,
   customSound,
   onSlowRender,
+  haptic = false,
   children,
 }) => {
   const isInitialized = useRef(false);
@@ -87,6 +89,14 @@ const Geiger: React.FC<GeigerProps> = ({
       // Play the click
       playClick(clickVolume * volume, customSound);
 
+      // Trigger haptic if enabled
+      if (haptic) {
+        const hapticStyle = haptic === true 
+          ? getHapticStyle(actualDuration, renderTimeThreshold)
+          : haptic;
+        triggerHaptic(hapticStyle);
+      }
+
       // Fire callback if provided
       if (onSlowRender) {
         const info: SlowRenderInfo = {
@@ -106,7 +116,7 @@ const Geiger: React.FC<GeigerProps> = ({
         );
       }
     },
-    [phaseOption, renderTimeThreshold, volume, customSound, onSlowRender]
+    [phaseOption, renderTimeThreshold, volume, customSound, onSlowRender, haptic]
   );
 
   // When disabled, just render children without profiling

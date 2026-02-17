@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { initAudio, playClick, calculateClickParams } from './audio';
+import { triggerHaptic, getHapticStyle } from './haptics';
 import type { GeigerConfig, SlowRenderInfo } from './types';
 
 /**
@@ -28,6 +29,7 @@ export function useGeiger(config: GeigerConfig = {}) {
     volume = 0.5,
     customSound,
     onSlowRender,
+    haptic = false,
   } = config;
 
   const isInitialized = useRef(false);
@@ -70,6 +72,14 @@ export function useGeiger(config: GeigerConfig = {}) {
 
       playClick(clickVolume * volume, customSound);
 
+      // Trigger haptic if enabled
+      if (haptic) {
+        const hapticStyle = haptic === true 
+          ? getHapticStyle(actualDuration, renderTimeThreshold)
+          : haptic;
+        triggerHaptic(hapticStyle);
+      }
+
       if (onSlowRender) {
         const info: SlowRenderInfo = {
           id,
@@ -82,7 +92,7 @@ export function useGeiger(config: GeigerConfig = {}) {
         onSlowRender(info);
       }
     },
-    [enabled, phaseOption, renderTimeThreshold, volume, customSound, onSlowRender]
+    [enabled, phaseOption, renderTimeThreshold, volume, customSound, onSlowRender, haptic]
   );
 
   /**

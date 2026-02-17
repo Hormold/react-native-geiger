@@ -37,6 +37,13 @@ export interface GeigerConfig {
    * Callback fired on each slow render.
    */
   onSlowRender?: (info: SlowRenderInfo) => void;
+
+  /**
+   * Enable haptic feedback on slow renders.
+   * Uses expo-haptics if available.
+   * @default false
+   */
+  haptic?: boolean | 'light' | 'medium' | 'heavy';
 }
 
 export interface SlowRenderInfo {

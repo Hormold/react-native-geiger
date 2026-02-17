@@ -101,6 +101,7 @@ function MyComponent() {
 | `volume` | `number` | `0.5` | Click volume (0-1) |
 | `customSound` | `AVPlaybackSource` | built-in click | Custom sound file |
 | `onSlowRender` | `(info) => void` | - | Callback on each slow render |
+| `haptic` | `boolean \| 'light' \| 'medium' \| 'heavy'` | `false` | Enable haptic feedback (requires expo-haptics) |
 
 ## Custom Sounds
 
@@ -111,6 +112,36 @@ function MyComponent() {
 // Remote URL
 <Geiger customSound={{ uri: 'https://example.com/click.wav' }}>
 ```
+
+## Haptic Feedback
+
+Add physical feedback alongside audio:
+
+```bash
+npm install expo-haptics
+```
+
+```tsx
+// Auto-scale intensity based on render time
+<Geiger haptic>
+  <App />
+</Geiger>
+
+// Fixed intensity
+<Geiger haptic="heavy">
+  <App />
+</Geiger>
+
+// Haptic only (no sound)
+<Geiger haptic volume={0}>
+  <App />
+</Geiger>
+```
+
+Haptic intensity scales with render slowness:
+- `light` — 1-2x threshold
+- `medium` — 2-4x threshold  
+- `heavy` — 4x+ threshold
 
 ## Performance Tips
 
